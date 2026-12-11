@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhagavad Gita Reading Planner – read all 18 chapters in your chosen number of days</title>
+<meta name="description" content="Plan your Bhagavad Gita reading: choose how many days or verses a day, and get a day-by-day schedule of chapters and verses for all 700 verses.">
+<style>
+:root{--b:#B23A0E;--a:#F4A300;--soft:#fff3e6;--ink:#1f2333;--mu:#5f6368;--ln:#e3e5ea;--bg:#f7f7fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.c{max-width:900px;margin:0 auto;padding:22px 16px 40px}h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .25em;color:var(--b)}
+.lead{color:var(--mu);margin:0 0 16px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+input,select,textarea{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}textarea{min-height:120px}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid var(--b);outline-offset:1px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;background:var(--b);color:#fff}button.ghost{background:var(--soft);color:var(--b)}
+.big{font-size:2.1rem;font-weight:800;color:var(--b);line-height:1.15}.note{font-size:.88rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.stat{background:var(--soft);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.2rem}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 8px;border:1px solid var(--ln);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.best td{background:#e9f7ee;font-weight:700}
+a{color:var(--b)}.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}.btn.alt{background:var(--a);color:#2a1a00}
+.foot{font-size:.88rem;color:var(--mu);text-align:center;margin-top:18px}.hide{display:none}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.c{max-width:none;padding:0}}
+
+</style>
+</head>
+<body>
+<div class="c">
+<h1>🕉️ Bhagavad Gita Reading Planner</h1>
+<p class="lead">Choose how many days you want to take (or how many verses a day), and get a day-by-day plan through all 18 chapters and 700 verses. Tick each day as you read.</p>
+<div class="card noprint"><div class="row"><div><label for="md">Plan by</label><select id="md"><option value="d">Number of days</option><option value="v">Verses per day</option></select></div>
+<div><label for="nv" id="nl">Days</label><input id="nv" type="number" min="1" max="700" value="30"></div><div><label for="sd">Start date</label><input id="sd" type="date"></div><div><button class="ghost" id="pr" type="button">Print</button></div></div></div>
+<div class="card" aria-live="polite"><div class="stats"><div class="stat"><span class="note">Days</span><b id="od">–</b></div><div class="stat"><span class="note">Verses a day</span><b id="ov">–</b></div><div class="stat"><span class="note">Finish on</span><b id="of">–</b></div><div class="stat"><span class="note">Done</span><b id="dn">–</b></div></div>
+<div class="wrap" style="margin-top:12px"><table><thead><tr><th>✓</th><th>Day</th><th>Date</th><th>Read</th></tr></thead><tbody id="pl"></tbody></table></div>
+<p class="note">Verse counts follow the common 700-verse edition (chapter 13 has 34 verses; some editions count 35). Plans never split a verse.</p></div>
+<div class="card noprint"><b>From HindusGod</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="https://hindusgod.com/mantras-and-stotras/">Mantras & stotras</a> <a class="btn alt" href="https://hindusgod.com/shop/">Tulsi malas & puja items</a> </div></div>
+<p class="foot">Free open-source tool by <a href="https://hindusgod.com/">HindusGod</a>. <a class="noprint" href="https://github.com/krisikart-design/bhagavad-gita-reading-planner">Code on GitHub</a></p>
+</div>
+<script>
+(function(){
+var V=[47,72,43,42,29,47,30,28,34,42,55,20,34,27,20,24,28,78],TOT=700,$=function(i){return document.getElementById(i)},K="hg-gita-v1",S={done:{}};try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
+$("sd").value=S.sd||new Date().toISOString().slice(0,10);if(S.md)$("md").value=S.md;if(S.nv)$("nv").value=S.nv;
+function pos(i){var c=0;while(i>=V[c]){i-=V[c];c++;}return [c+1,i+1];}
+function draw(){var md=$("md").value,n=Math.max(1,+$("nv").value||1);$("nl").textContent=md==="d"?"Days":"Verses per day";var days=md==="d"?Math.min(n,TOT):Math.ceil(TOT/n);
+var h="",st=new Date($("sd").value),done=0;for(var d=0;d<days;d++){var a=Math.round(d*TOT/days),b=Math.round((d+1)*TOT/days)-1;if(md==="v"){a=d*n;b=Math.min(TOT,(d+1)*n)-1;}
+var p=pos(a),q=pos(b),dt=new Date(st);dt.setDate(st.getDate()+d);var txt=p[0]===q[0]?"Chapter "+p[0]+", verses "+p[1]+"–"+q[1]:"Ch "+p[0]+":"+p[1]+" to Ch "+q[0]+":"+q[1],k=a+"-"+b,ok=S.done[k];if(ok)done++;
+h+="<tr><td><input type=checkbox data-k='"+k+"'"+(ok?" checked":"")+" aria-label='Day "+(d+1)+" read'></td><td>"+(d+1)+"</td><td>"+dt.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+"</td><td>"+txt+" ("+(b-a+1)+")</td></tr>";}
+$("pl").innerHTML=h;$("od").textContent=days;$("ov").textContent="≈ "+Math.round(TOT/days);var f=new Date(st);f.setDate(st.getDate()+days-1);$("of").textContent=f.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});$("dn").textContent=done+" / "+days;
+S.md=md;S.nv=n;S.sd=$("sd").value;localStorage.setItem(K,JSON.stringify(S));}
+$("pl").addEventListener("change",function(e){var k=e.target.dataset.k;if(k){S.done[k]=e.target.checked;draw();}});$("pr").addEventListener("click",function(){window.print()});
+document.addEventListener("input",function(e){if(!e.target.dataset.k)draw()});document.addEventListener("change",function(e){if(!e.target.dataset.k)draw()});draw();
+})();
+</script>
+</body>
+</html>
